@@ -1,0 +1,6 @@
+keys: []
+
+creation_rules:
+  - path_regex: ^modules/secrets/.*\.(yaml|json)$
+    key_groups:
+      - age: []
