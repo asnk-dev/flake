@@ -29,6 +29,7 @@
       "hu.irl.cameractrls"
       "org.videolan.VLC"
       "com.github.wwmm.easyeffects"
+      "com.usebottles.bottles"
     ])
   ];
 
