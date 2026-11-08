@@ -122,7 +122,7 @@ in
 
           server = {
             autoStart = true;
-            image = "codeberg.org/forgejo/forgejo:16";
+            image = "codeberg.org/forgejo/forgejo:17";
             environmentFiles = [
               "${installPath}/server.env"
             ];
