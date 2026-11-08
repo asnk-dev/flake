@@ -59,5 +59,9 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     stylix.url = "github:nix-community/stylix/release-26.05";
+    winapps = {
+      url = "github:winapps-org/winapps";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }
