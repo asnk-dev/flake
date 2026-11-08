@@ -22,6 +22,12 @@
         description = "Host directory holding the Windows VM disk.";
       };
 
+      options.services.winapps.scale = lib.mkOption {
+        type = lib.types.ints.between 100 500;
+        default = 100;
+        description = "RDP scale percentage passed to FreeRDP as RDP_SCALE.";
+      };
+
       config = {
         sops.secrets.winapps-password = {
           sopsFile = ../secrets/winapps.yaml;
@@ -43,6 +49,7 @@
             RDP_IP="127.0.0.1"
             WAFLAVOR="manual"
             RDP_FLAGS="/cert:tofu /sound /microphone +home-drive"
+            RDP_SCALE="${toString cfg.scale}"
             DEBUG="false"
           '';
         };

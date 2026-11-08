@@ -58,6 +58,7 @@
     {
       kernelDev.enable = false;
       services.winapps.storageDir = "/mnt/data/winapps";
+      services.winapps.scale = 175;
 
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
