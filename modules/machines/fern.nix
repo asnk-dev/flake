@@ -23,7 +23,6 @@
     plymouth
     polkit.nixos
     kmscon
-    winapps
     (singbox-gui.withProfile {
       name = "SNEPX";
       sopsFile = ../secrets/sing-box/home.json;
@@ -57,8 +56,6 @@
     { identity, user, ... }:
     {
       kernelDev.enable = false;
-      services.winapps.storageDir = "/mnt/data/winapps";
-      services.winapps.scale = 175;
 
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
