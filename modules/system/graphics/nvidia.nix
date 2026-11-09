@@ -24,6 +24,7 @@
           nvidiaSettings = true;
           package = driver;
         };
+        nvidia-container-toolkit.enable = true;
       };
       services.xserver.videoDrivers = [ "nvidia" ];
       boot.kernelParams = [
