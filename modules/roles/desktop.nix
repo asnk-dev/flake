@@ -53,6 +53,7 @@
         tor-browser
         google-chrome
         parsec-bin
+        moonlight-qt
       ];
     };
 }
