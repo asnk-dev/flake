@@ -56,25 +56,6 @@
       };
     };
 
-  darwin =
-    { user, ... }:
-    {
-      system.primaryUser = user.username;
-
-      users.users.${user.username} = {
-        description = user.fullName;
-        home = "/Users/${user.username}";
-      };
-
-      home-manager = {
-        backupFileExtension = "backup";
-        overwriteBackup = true;
-        useGlobalPkgs = true;
-        useUserPackages = true;
-        users.${user.username} = { };
-      };
-    };
-
   home =
     { user, ... }:
     {

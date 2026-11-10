@@ -16,7 +16,6 @@ let
       _class = "aspects";
       imports = [ inputs.self.modules.aspects.stylix ];
       nixosModule = wallpaperModule;
-      darwinModule = wallpaperModule;
     };
 
   themeModule =
@@ -103,13 +102,6 @@ in
         };
       };
     };
-
-  darwin = {
-    imports = [
-      inputs.stylix.darwinModules.stylix
-      themeModule
-    ];
-  };
 
   home.stylix.autoEnable = false;
 }

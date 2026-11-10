@@ -52,6 +52,7 @@
         obs-studio
         tor-browser
         google-chrome
+        parsec-bin
       ];
     };
 }
