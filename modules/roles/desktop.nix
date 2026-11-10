@@ -30,7 +30,6 @@
       "org.videolan.VLC"
       "com.github.wwmm.easyeffects"
       "com.usebottles.bottles"
-      "com.orcaslicer.OrcaSlicer"
     ])
   ];
 
