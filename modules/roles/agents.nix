@@ -3,6 +3,7 @@
   imports = with inputs.self.aspects; [
     paseo
     tern
+    tokens-cli
     llm-agents
   ];
 
