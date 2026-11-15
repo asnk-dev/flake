@@ -13,7 +13,7 @@
     podman
     networkmanager
     astrbot
-    (junimoserver.withEnvFile ../secrets/junimoserver.env)
+    valleyserver
     (sing-box.withProfile {
       sopsFile = ../secrets/sing-box/home.json;
     })
