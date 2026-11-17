@@ -401,11 +401,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1793847866,
-        "narHash": "sha256-7pe4Wcxqrt5bJ8pdoiVDb1l2Q7tm50VZthbPA4EH7x0=",
+        "lastModified": 1794884704,
+        "narHash": "sha256-B3ZVI8IdnvJKe43eSIieDNGDudHNq55H0KvX5cEwz0U=",
         "ref": "refs/heads/main",
-        "rev": "5bafa480eb70ddb082eae1d7fa912886e269b182",
-        "revCount": 29,
+        "rev": "a56691dca78e90df3614bdce4d031f3c29af5e02",
+        "revCount": 41,
         "type": "git",
         "url": "https://forge.asnk.io/sugar/magpie"
       },
