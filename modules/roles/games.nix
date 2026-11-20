@@ -7,7 +7,6 @@
       "com.valvesoftware.Steam.CompatibilityTool.Proton-GE"
       "com.vysp3r.ProtonPlus"
       "io.github.Foldex.AdwSteamGtk"
-      "net.lutris.Lutris"
       "moe.launcher.the-honkers-railway-launcher"
       "sh.ppy.osu"
     ])
