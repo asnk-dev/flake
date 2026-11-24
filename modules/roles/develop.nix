@@ -38,12 +38,15 @@
         unstable.jetbrains.idea
         unstable.jetbrains.datagrip
         unstable.jetbrains.gateway
+        unstable.jetbrains.rider
         (import inputs.nixpkgs-unstable {
           inherit (pkgs.stdenv.hostPlatform) system;
           config = pkgs.config // {
             cudaSupport = true;
           };
         }).blender
+        unstable.godot-mono
+        unstable.dotnet-sdk_11
       ];
     };
 }
