@@ -36,7 +36,7 @@
         };
       };
 
-      boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_2;
+      boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_3;
       boot.loader.systemd-boot.configurationLimit = 10;
       boot.supportedFilesystems = [
         "btrfs"
