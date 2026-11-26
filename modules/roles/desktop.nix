@@ -50,7 +50,13 @@
         obs-studio
         tor-browser
         google-chrome
-        parsec-bin
+        (parsec-bin.overrideAttrs (_: {
+          src = fetchurl {
+            name = "parsec-linux.deb";
+            url = "https://builds.parsec.app/package/parsec-linux.deb?versionId=8u4kruV4T47eBaYN3q.YOJ.QjJnGfr_0";
+            hash = "sha256-8Wkbo6l1NGBPX2QMJszq+u9nLM96tu7WYRTQq6/CzM8=";
+          };
+        }))
         moonlight-qt
         unstable.splayer-next
       ];
