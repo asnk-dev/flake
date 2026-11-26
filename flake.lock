@@ -819,16 +819,17 @@
     "ops-agent": {
       "flake": false,
       "locked": {
-        "lastModified": 1795194080,
-        "narHash": "sha256-exSyWs35AWIjhojnwNrOfbqMGbU0FnZd+PnKaeqSkeA=",
+        "lastModified": 1793041672,
+        "narHash": "sha256-TcLbT/eSVDvaaTZf+rkv0rtPqJGjsd/i7m6C4bcO8yw=",
         "ref": "refs/heads/master",
-        "rev": "71c756a03d5b2ffc2e97e4c435a73b0a5910a048",
-        "revCount": 1842,
+        "rev": "2725a4195ef2925f631d5b9c4b458fa097bff925",
+        "revCount": 1824,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/GoogleCloudPlatform/ops-agent"
       },
       "original": {
+        "rev": "2725a4195ef2925f631d5b9c4b458fa097bff925",
         "submodules": true,
         "type": "git",
         "url": "https://github.com/GoogleCloudPlatform/ops-agent"
