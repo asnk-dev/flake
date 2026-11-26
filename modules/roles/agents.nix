@@ -13,8 +13,7 @@
       home = {
         packages = with pkgs; [
           llm-agents.omp
-          llm-agents.herdr
-          llm-agents.grok-bot
+          llm-agents.chatgpt
         ];
       };
     };
