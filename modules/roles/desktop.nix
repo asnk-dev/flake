@@ -13,7 +13,6 @@
     netbird-app
     neovim
     printing
-    splayer-next
     starship
     unix-tools
     (flatpak.withPackages [
@@ -53,6 +52,7 @@
         google-chrome
         parsec-bin
         moonlight-qt
+        unstable.splayer-next
       ];
     };
 }
