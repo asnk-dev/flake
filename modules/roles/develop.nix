@@ -46,7 +46,6 @@
           };
         }).blender
         unstable.godot-mono
-        unstable.dotnet-sdk_11
       ];
     };
 }
