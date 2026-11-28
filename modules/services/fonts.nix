@@ -37,6 +37,9 @@ in
           noto-fonts-cjk-serif
           noto-fonts-color-emoji
           nerd-fonts.noto
+          maple-mono.NF
+          maple-mono.NL-NF
+          maple-mono.NL-NF-CN
         ];
 
         enableGhostscriptFonts = false;
