@@ -4,12 +4,10 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } ./modules/aspects.nix;
 
   inputs = {
-    acs-k8s.url = "git+https://forge.asnk.io/sugar/acs-k8s";
     aliyun-assist-client = {
       url = "github:aliyun/aliyun_assist_client/release";
       flake = false;
     };
-    clawd-on-desk.url = "git+https://forge.asnk.io/sugar/clawd-on-desk";
     disko.url = "github:nix-community/disko";
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
