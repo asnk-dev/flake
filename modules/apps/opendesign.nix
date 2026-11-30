@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs.opendesign = {
-    url = "git+https://forge.asnk.io/sugar/opendesign";
+    url = "github:asaineko/opendesign";
     inputs.home-manager.follows = "home-manager";
   };
 

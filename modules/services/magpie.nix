@@ -1,5 +1,5 @@
 {
-  flake-file.inputs.magpie.url = "git+https://forge.asnk.io/sugar/magpie";
+  flake-file.inputs.magpie.url = "github:asaineko/magpie";
 
   nixos =
     {

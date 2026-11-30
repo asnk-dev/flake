@@ -149,7 +149,6 @@
           "https://food.sne.moe"
           "https://id.sne.moe/healthz"
           "https://sh-derp.sne.moe:8448"
-          "https://forge.asnk.io/api/healthz"
           "https://cache.asnk.io/nix-cache-info"
           "https://mon.asnk.io/api/health"
           "https://dtrack.asnk.io/api/openapi.json"
@@ -184,10 +183,10 @@
         cacheUrl = "https://cache.asnk.io";
         serverUrl = "https://amber.asnk.io";
         database.connectionString = "postgres://amber-vm%40project-48516ea4-5e61-4dea-8a1.iam@127.0.0.1:5432/niks3?sslmode=disable";
-        oidc.providers.forgejo = {
-          issuer = "https://forge.asnk.io/api/actions";
+        oidc.providers.github = {
+          issuer = "https://token.actions.githubusercontent.com";
           audience = "https://amber.asnk.io";
-          boundClaims.repository_owner = [ "sugar" ];
+          boundClaims.repository_owner = [ "asaineko" ];
         };
       };
 

@@ -38,7 +38,7 @@ let
     };
 in
 {
-  flake-file.inputs.sfd-nix.url = "git+https://forge.asnk.io/sugar/sfd-nix";
+  flake-file.inputs.sfd-nix.url = "github:asaineko/sfd-nix";
 
   aspectHelpers.singbox-gui = { inherit withProfile; };
 
