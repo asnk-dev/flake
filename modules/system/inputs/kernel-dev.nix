@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs.kernel-dev = {
-    url = "git+https://forge.asnk.io/sugar/kernel-dev";
+    url = "github:asaineko/kernel-dev";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 

@@ -201,7 +201,6 @@
         enableFishIntegration = true;
         settings = {
           git.commit.signOff = true;
-          services."forge.asnk.io" = "gitea:forge.asnk.io";
           customCommands = [
             {
               key = "C";
