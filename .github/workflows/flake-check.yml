@@ -6,17 +6,18 @@ on:
 jobs:
   check:
     name: Check flake
-    runs-on: nixos-latest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Install Node.js 24
-        run: |
-          nix profile add nixpkgs#nodejs_24
-          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
-          "$HOME/.nix-profile/bin/node" --version
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Check formatting
-        run: nix run nixpkgs#nixfmt -- --check $(git ls-files '*.nix')
+        run: git ls-files -z -- '*.nix' | xargs -0 nix run nixpkgs#nixfmt -- --check
       - name: Lint Nix
         run: nix run nixpkgs#statix -- check .
       - name: Verify flake.nix is regenerated
