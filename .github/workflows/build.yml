@@ -26,7 +26,7 @@ jobs:
   build:
     name: Build ${{ matrix.host }}
     needs: hosts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest-m
     permissions:
       contents: read
       id-token: write
