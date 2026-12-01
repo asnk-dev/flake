@@ -3,41 +3,48 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   hosts:
     name: List hosts
-    runs-on: nixos-latest
+    runs-on: ubuntu-latest
     outputs:
       hosts: ${{ steps.hosts.outputs.hosts }}
     steps:
-      - name: Install Node.js 24
-        run: |
-          nix profile add nixpkgs#nodejs_24
-          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: List hosts
         id: hosts
         run: |
-          echo "hosts=$(nix eval --json path:.#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
+          hosts=$(nix eval --json path:.#nixosConfigurations --apply builtins.attrNames)
+          echo "hosts=$hosts" >> "$GITHUB_OUTPUT"
   build:
     name: Build ${{ matrix.host }}
     needs: hosts
-    runs-on: nixos-latest
-    enable-openid-connect: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      HOST: ${{ matrix.host }}
     strategy:
       fail-fast: false
       matrix:
         host: ${{ fromJSON(needs.hosts.outputs.hosts) }}
     steps:
-      - name: Install Node.js 24
-        run: |
-          nix profile add nixpkgs#nodejs_24
-          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Configure niks3 cache
-        uses: https://github.com/Mic92/niks3-action@v1.5.0
+        uses: Mic92/niks3-action@6d24bc1d87acdfac8e5dc3266f7b28ae99051adf # v1.5.0
         with:
           server-url: https://amber.asnk.io
       - name: Build ${{ matrix.host }}
@@ -45,7 +52,7 @@ jobs:
           nix build --print-build-logs --no-link
           --option extra-substituters "https://cache.nixos-cuda.org https://nix-community.cachix.org"
           --option extra-trusted-public-keys "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-          "path:.#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel"
+          "path:.#nixosConfigurations.$HOST.config.system.build.toplevel"
       - name: Upload ${{ matrix.host }} SBOM
         if: github.event_name == 'push'
         env:
@@ -53,25 +60,27 @@ jobs:
           DTRACK_API_KEY: ${{ secrets.DTRACK_API_KEY }}
         run: |
           nix run nixpkgs#sbomnix -- \
-            "path:.#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" \
+            "path:.#nixosConfigurations.$HOST.config.system.build.toplevel" \
             --cdx=sbom.cdx.json
           curl -sSf -X POST "$DTRACK_URL/api/v1/bom" -H "X-Api-Key: $DTRACK_API_KEY" \
             -F autoCreate=true \
-            -F "projectName=nixos/${{ matrix.host }}" -F projectVersion=main \
+            -F "projectName=nixos/$HOST" -F projectVersion=main \
             -F projectTags=nixos -F "bom=@sbom.cdx.json"
   outputs:
     name: Build checks and packages
-    runs-on: nixos-latest
-    enable-openid-connect: true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - name: Install Node.js 24
-        run: |
-          nix profile add nixpkgs#nodejs_24
-          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - name: Configure niks3 cache
-        uses: https://github.com/Mic92/niks3-action@v1.5.0
+        uses: Mic92/niks3-action@6d24bc1d87acdfac8e5dc3266f7b28ae99051adf # v1.5.0
         with:
           server-url: https://amber.asnk.io
       - name: Build checks and packages
