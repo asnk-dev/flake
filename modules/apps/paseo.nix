@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  flake-file.inputs.paseo.url = "github:asaineko/paseo";
+  flake-file.inputs.paseo.url = "github:asnk-dev/paseo";
 
   home =
     { pkgs, ... }:

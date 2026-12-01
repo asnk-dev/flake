@@ -17,11 +17,11 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     import-tree.url = "github:denful/import-tree";
     kernel-dev = {
-      url = "github:asaineko/kernel-dev";
+      url = "github:asnk-dev/kernel-dev";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
-    magpie.url = "github:asaineko/magpie";
+    magpie.url = "github:asnk-dev/magpie";
     niks3.url = "github:Mic92/niks3";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-index-database.url = "github:nix-community/nix-index-database";
@@ -29,14 +29,14 @@
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     opendesign = {
-      url = "github:asaineko/opendesign";
+      url = "github:asnk-dev/opendesign";
       inputs.home-manager.follows = "home-manager";
     };
     ops-agent = {
       url = "git+https://github.com/GoogleCloudPlatform/ops-agent?submodules=1&rev=2725a4195ef2925f631d5b9c4b458fa097bff925";
       flake = false;
     };
-    paseo.url = "github:asaineko/paseo";
+    paseo.url = "github:asnk-dev/paseo";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs = {
@@ -44,7 +44,7 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    sfd-nix.url = "github:asaineko/sfd-nix";
+    sfd-nix.url = "github:asnk-dev/sfd-nix";
     sops-nix.url = "github:Mic92/sops-nix";
     stasis = {
       url = "github:saltnpepper97/stasis";
