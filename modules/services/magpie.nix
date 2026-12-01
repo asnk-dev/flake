@@ -1,5 +1,5 @@
 {
-  flake-file.inputs.magpie.url = "github:asaineko/magpie";
+  flake-file.inputs.magpie.url = "github:asnk-dev/magpie";
 
   nixos =
     {

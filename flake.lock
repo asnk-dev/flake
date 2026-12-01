@@ -327,13 +327,13 @@
       "locked": {
         "lastModified": 1789379926,
         "narHash": "sha256-9h+cXqjU0KMIwC9ATOLWZdnxjWv3tokFUYq+g6X3HYs=",
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "kernel-dev",
         "rev": "f7886d2e6c3f60656d2a8708c1ed5b96caa90470",
         "type": "github"
       },
       "original": {
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "kernel-dev",
         "type": "github"
       }
@@ -367,13 +367,13 @@
       "locked": {
         "lastModified": 1795489517,
         "narHash": "sha256-4MbWz0sVNg+d8dteqlcmz6Awi62YheW/62RWggaODSw=",
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "magpie",
         "rev": "8f645ac965f64ad998611b3219d07f607a068d5c",
         "type": "github"
       },
       "original": {
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "magpie",
         "type": "github"
       }
@@ -737,13 +737,13 @@
       "locked": {
         "lastModified": 1793988167,
         "narHash": "sha256-5c6NNOhmot4d8e0aVQDYlJQU8BnirbHWGtUJ2ln50/s=",
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "opendesign",
         "rev": "fca9a29f52168ab35747112ad86e393b26eed3b1",
         "type": "github"
       },
       "original": {
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "opendesign",
         "type": "github"
       }
@@ -774,13 +774,13 @@
       "locked": {
         "lastModified": 1794770570,
         "narHash": "sha256-g6YcLJQqsRKgeZOJbB6cMioIjYCcR7Dd2CnuIjtFM0w=",
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "paseo",
         "rev": "a75d04ab4ad9456294c0486a9de30b1102acb1c4",
         "type": "github"
       },
       "original": {
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "paseo",
         "type": "github"
       }
@@ -843,13 +843,13 @@
       "locked": {
         "lastModified": 1793442144,
         "narHash": "sha256-wBSkYDn2KH+cBjIUd15cVA11KsqXZb8I3YAlCZaASq0=",
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "sfd-nix",
         "rev": "f5e2817f5e24d8403ff672180f623c47d9752aa5",
         "type": "github"
       },
       "original": {
-        "owner": "asaineko",
+        "owner": "asnk-dev",
         "repo": "sfd-nix",
         "type": "github"
       }

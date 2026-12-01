@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   flake-file.inputs.kernel-dev = {
-    url = "github:asaineko/kernel-dev";
+    url = "github:asnk-dev/kernel-dev";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 

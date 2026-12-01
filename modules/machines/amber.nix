@@ -186,7 +186,10 @@
         oidc.providers.github = {
           issuer = "https://token.actions.githubusercontent.com";
           audience = "https://amber.asnk.io";
-          boundClaims.repository_owner = [ "asaineko" ];
+          boundClaims.repository_owner = [
+            "asaineko"
+            "asnk-dev"
+          ];
         };
       };
 
