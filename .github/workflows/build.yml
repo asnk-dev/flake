@@ -18,6 +18,13 @@ jobs:
           persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: &build_nix_config |
+            min-free = 34359738368
+            max-free = 68719476736
+            min-free-check-interval = 5
+            keep-outputs = false
+            keep-derivations = false
       - name: List hosts
         id: hosts
         run: |
@@ -26,7 +33,7 @@ jobs:
   build:
     name: Build ${{ matrix.host }}
     needs: hosts
-    runs-on: ubuntu-latest-m
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -43,6 +50,8 @@ jobs:
           persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: *build_nix_config
       - name: Configure niks3 cache
         uses: Mic92/niks3-action@6d24bc1d87acdfac8e5dc3266f7b28ae99051adf # v1.5.0
         with:
@@ -79,6 +88,8 @@ jobs:
           persist-credentials: false
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          extra_nix_config: *build_nix_config
       - name: Configure niks3 cache
         uses: Mic92/niks3-action@6d24bc1d87acdfac8e5dc3266f7b28ae99051adf # v1.5.0
         with:
