@@ -28,12 +28,19 @@ jobs:
       - name: List hosts
         id: hosts
         run: |
-          hosts=$(nix eval --json path:.#nixosConfigurations --apply builtins.attrNames)
+          hosts=$(nix eval --json path:.#nixosConfigurations --apply '
+            configs: map (host: {
+              inherit host;
+              runner = if configs.${host}.config.lib.roles.server or false
+                then "ubuntu-latest"
+                else "ubuntu-latest-m";
+            }) (builtins.attrNames configs)
+          ')
           echo "hosts=$hosts" >> "$GITHUB_OUTPUT"
   build:
     name: Build ${{ matrix.host }}
     needs: hosts
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
       id-token: write
@@ -42,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        host: ${{ fromJSON(needs.hosts.outputs.hosts) }}
+        include: ${{ fromJSON(needs.hosts.outputs.hosts) }}
     steps:
       - name: Check out repository
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
