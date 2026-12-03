@@ -36,7 +36,6 @@
       url = "git+https://github.com/GoogleCloudPlatform/ops-agent?submodules=1&rev=2725a4195ef2925f631d5b9c4b458fa097bff925";
       flake = false;
     };
-    paseo.url = "github:asnk-dev/paseo";
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs = {

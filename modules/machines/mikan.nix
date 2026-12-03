@@ -44,27 +44,16 @@
   diskoConfig = inputs.self.diskoConfigurations.xfs-with-quota;
   nixos =
     {
-      inputs,
       identity,
       user,
       ...
     }:
     {
-      imports = [ inputs.paseo.nixosModules.default ];
       users.users.${user.username} = {
         openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
         linger = true;
       };
       networking.firewall.enable = false;
-      services = {
-        paseo-daemon = {
-          enable = true;
-          user = "${user.username}";
-          dataDir = "/home/${user.username}/.paseo";
-          listenAddress = "0.0.0.0";
-          openFirewall = true;
-        };
-      };
       sops.secrets.mikan-ssh-key = {
         sopsFile = ../secrets/mikan-ssh-key.yaml;
         key = "private-key";
@@ -73,8 +62,29 @@
       };
     };
   home =
-    { lib, nixosConfig, ... }:
     {
+      lib,
+      nixosConfig,
+      pkgs,
+      ...
+    }:
+    {
+      home.packages = [ pkgs.llm-agents.orca ];
+      systemd.user.services.orca-serve = {
+        Unit = {
+          Description = "Orca headless server";
+          StartLimitIntervalSec = 900;
+          StartLimitBurst = 5;
+        };
+        Service = {
+          ExecStart = "${lib.getExe' pkgs.llm-agents.orca "orca"} serve --supervise --no-pairing --bind 0.0.0.0";
+          Restart = "on-failure";
+          RestartSec = 10;
+          TimeoutStopSec = 90;
+          KillMode = "process";
+        };
+        Install.WantedBy = [ "default.target" ];
+      };
       services.gpg-agent = {
         defaultCacheTtl = lib.mkForce 86400;
         maxCacheTtl = lib.mkForce 2592000;
