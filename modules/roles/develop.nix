@@ -14,6 +14,7 @@
   nixos = {
     nixpkgs.config = {
       android_sdk.accept_license = true;
+      permittedInsecurePackages = [ "rider-2026.2.4" ];
     };
   };
   home =
