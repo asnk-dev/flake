@@ -1,7 +1,6 @@
 { inputs, ... }:
 {
   imports = with inputs.self.aspects; [
-    paseo
     tern
     tokens-cli
     llm-agents
@@ -13,6 +12,7 @@
       home = {
         packages = with pkgs; [
           llm-agents.omp
+          llm-agents.orca
           llm-agents.chatgpt
         ];
       };
