@@ -11,6 +11,7 @@
     {
       home = {
         packages = with pkgs; [
+          bubblewrap
           llm-agents.omp
           llm-agents.orca
           llm-agents.codex
