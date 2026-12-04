@@ -13,7 +13,9 @@
         packages = with pkgs; [
           llm-agents.omp
           llm-agents.orca
+          llm-agents.codex
           llm-agents.chatgpt
+          llm-agents.antigravity-cli
         ];
       };
     };
