@@ -14,7 +14,7 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     import-tree.url = "github:denful/import-tree";
     kernel-dev = {
       url = "github:asnk-dev/kernel-dev";
@@ -25,9 +25,9 @@
     niks3.url = "github:Mic92/niks3";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nix-index-database.url = "github:nix-community/nix-index-database";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     opendesign = {
       url = "github:asnk-dev/opendesign";
       inputs.home-manager.follows = "home-manager";
@@ -49,6 +49,6 @@
       url = "github:saltnpepper97/stasis";
       inputs.flake-parts.follows = "flake-parts";
     };
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
   };
 }

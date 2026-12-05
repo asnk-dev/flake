@@ -49,7 +49,6 @@ in
         elisa
         khelpcenter
         konsole
-        kwin-x11
         plasma-browser-integration
         plasma-keyboard
         plasma-workspace-wallpapers
