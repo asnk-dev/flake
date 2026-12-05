@@ -464,7 +464,11 @@ in
 
         services.opentelemetry-collector = {
           enable = true;
-          package = pkgs.opentelemetry-collector-contrib;
+          package =
+            (pkgs.opentelemetry-collector-releases.override {
+              buildGoModule = pkgs.buildGo126Module;
+            }).otelcol-contrib;
+          validateConfigOverrides = [ "extensions::bearertokenauth::token=validation-only" ];
           settings = {
             extensions.bearertokenauth.token = "\${env:OTEL_INGEST_TOKEN}";
             receivers.otlp.protocols.http = {
