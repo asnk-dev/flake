@@ -79,17 +79,7 @@ in
       };
     in
     {
-      imports = [
-        inputs.sfd-nix.nixosModules.default
-        (
-          { lib, ... }:
-          {
-            options.security.polkit.enablePkexecWrapper = lib.mkEnableOption ''
-              the legacy pkexec wrapper expected by sing-box-for-desktop
-            '';
-          }
-        )
-      ];
+      imports = [ inputs.sfd-nix.nixosModules.default ];
 
       users = {
         groups.sing-box = { };

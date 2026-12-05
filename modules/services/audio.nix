@@ -1,11 +1,11 @@
 _: {
-  nixos = {
+  nixos = { pkgs, ... }: {
+    environment.systemPackages = [ pkgs.pipewire.jack ];
     security.rtkit.enable = true;
     services.pulseaudio.enable = false;
     services.pipewire = {
       enable = true;
       alsa.enable = true;
-      jack.enable = true;
       pulse.enable = true;
       wireplumber.enable = true;
       extraConfig.pipewire."99-sample-rate" = {
