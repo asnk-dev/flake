@@ -13,7 +13,6 @@
     # services
     yubihsm
     openbao
-    podman
     (tailscale.withAuthKey ../secrets/tailscale/sne-moe.yaml)
   ];
   diskoConfig = inputs.self.diskoConfigurations.xfs-with-quota;
@@ -48,25 +47,6 @@
         trustedInterfaces = [ "tailscale0" ];
         extraReversePathFilterRules = ''iifname "tailscale0" accept'';
       };
-
-      environment.etc."containers/registries.conf".source = lib.mkForce (
-        pkgs.writeText "registries.conf" ''
-          unqualified-search-registries = ["docker.io"]
-
-          [[registry]]
-          prefix = "docker.io"
-          location = "docker.io"
-
-          [[registry.mirror]]
-          location = "docker.1ms.run"
-
-          [[registry.mirror]]
-          location = "docker.m.daocloud.io"
-
-          [[registry.mirror]]
-          location = "dockerproxy.net"
-        ''
-      );
     };
   hardware =
     {
