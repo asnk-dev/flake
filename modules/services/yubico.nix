@@ -11,6 +11,7 @@ _: {
 
       environment.systemPackages = with pkgs; [
         openssl
+        opensc
         libp11
         yubico-piv-tool
         yubikey-manager
