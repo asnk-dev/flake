@@ -2,14 +2,20 @@ _: {
   nixos =
     { pkgs, ... }:
     {
-      programs.yubikey-manager.enable = true;
-
       services.udev.packages = with pkgs; [
         yubikey-personalization
         libfido2
       ];
 
       services.pcscd.enable = true;
+
+      environment.systemPackages = with pkgs; [
+        openssl
+        libp11
+        yubico-piv-tool
+        yubikey-manager
+        yubihsm-shell
+      ];
     };
 
   home =
