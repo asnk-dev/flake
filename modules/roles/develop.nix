@@ -3,6 +3,7 @@
   imports = with inputs.self.aspects; [
     zed
     podman
+    yubico
     opendesign
     (flatpak.withPackages [
       "com.usebruno.Bruno"
