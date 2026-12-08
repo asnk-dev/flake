@@ -25,15 +25,17 @@
       ...
     }:
     {
+      services.openbao.settings.api_addr = "https://openbao.dwelf-hoki.ts.net";
+
       sops.secrets."openbao/seal-pin" = {
         sopsFile = ../secrets/aster.yaml;
         key = "seal-pin";
         restartUnits = [ "openbao.service" ];
       };
 
-      systemd.services.openbao = {
-        serviceConfig.LoadCredential = [ "seal-pin:${config.sops.secrets."openbao/seal-pin".path}" ];
-      };
+      systemd.services.openbao.serviceConfig.LoadCredential = [
+        "seal-pin:${config.sops.secrets."openbao/seal-pin".path}"
+      ];
 
       nix.settings.substituters = [ "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store" ];
 

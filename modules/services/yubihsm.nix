@@ -18,7 +18,7 @@ _: {
         description = "YubiHSM 2 USB connector";
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
-          ExecStart = "${lib.getExe pkgs.yubihsm-connector} --listen 127.0.0.1:12345 --enable-host-header-allowlist";
+          ExecStart = "${lib.getExe pkgs.yubihsm-connector} --listen 0.0.0.0:12345";
           User = "yubihsm-connector";
           Group = "yubihsm-connector";
           Restart = "on-failure";
