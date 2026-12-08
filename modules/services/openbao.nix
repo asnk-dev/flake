@@ -35,9 +35,12 @@ _: {
           "yubihsm-connector.service"
         ];
         wants = [ "yubihsm-connector.service" ];
-        environment.YUBIHSM_PKCS11_CONF = pkgs.writeText "yubihsm_pkcs11.conf" ''
-          connector=http://127.0.0.1:12345
-        '';
+        environment = {
+          YUBIHSM_PKCS11_CONF = pkgs.writeText "yubihsm_pkcs11.conf" ''
+            connector=http://127.0.0.1:12345
+          '';
+          BAO_PKCS11_ALIASES = "yubihsm=${pkgs.yubihsm-shell}/lib/pkcs11/yubihsm_pkcs11.so";
+        };
         serviceConfig.RestartSec = "15s";
       };
     };
