@@ -56,7 +56,7 @@
             hash = "sha256-8Wkbo6l1NGBPX2QMJszq+u9nLM96tu7WYRTQq6/CzM8=";
           };
         }))
-        moonlight-qt
+        veracrypt
         unstable.splayer-next
       ];
     };

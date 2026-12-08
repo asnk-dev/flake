@@ -76,6 +76,7 @@
   home = { pkgs, ... }: {
     home.packages = with pkgs; [
       zulu21
+      moonlight-qt
     ];
   };
 }
