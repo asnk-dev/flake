@@ -46,6 +46,13 @@ in
     let
       packageId = package: if builtins.isString package then package else package.appId;
       applicationIds = lib.unique (map packageId config.services.flatpak.packages);
+      defaultFonts = config.fonts.fontconfig.configFile.default-fonts.source;
+      flatpakFonts = pkgs.writeText "flatpak-fonts.conf" ''
+        <fontconfig>
+          <include>/etc/fonts/fonts.conf</include>
+          <include>${defaultFonts}</include>
+        </fontconfig>
+      '';
       stylixConfigFiles = {
         "fcitx5/conf/classicui.conf" = "${config.xdg.configFile.fcitx5.source}/conf/classicui.conf";
         "gtk-3.0/gtk.css" = config.xdg.configFile."gtk-3.0/gtk.css".source;
@@ -94,8 +101,11 @@ in
           Context.filesystems = [
             "xdg-data/icons:ro"
             "xdg-data/themes:ro"
+            "${flatpakFonts}:ro"
+            "${defaultFonts}:ro"
           ];
           Environment = {
+            FONTCONFIG_FILE = toString flatpakFonts;
             XCURSOR_PATH = "/run/host/user-share/icons:/run/host/share/icons";
             XCURSOR_SIZE = toString config.home.pointerCursor.size;
             XCURSOR_THEME = config.home.pointerCursor.name;
