@@ -32,9 +32,15 @@ _: {
     {
       config,
       lib,
+      nixosConfig,
       pkgs,
       ...
     }:
+    let
+      plasma = nixosConfig.services.desktopManager.plasma6.enable;
+      fcitx5 = "${config.i18n.inputMethod.package}/bin/fcitx5";
+      busName = "org.fcitx.Fcitx5";
+    in
     {
       stylix.targets.fcitx5.enable = true;
 
@@ -49,6 +55,15 @@ _: {
         [Desktop Entry]
         Hidden=true
       '';
+
+      xdg.dataFile."dbus-1/services/${busName}.service" = lib.mkIf plasma {
+        text = ''
+          [D-BUS Service]
+          Name=${busName}
+          Exec=${fcitx5}
+          SystemdService=fcitx5-daemon.service
+        '';
+      };
 
       xdg.dataFile."fcitx5/rime/default.custom.yaml" = {
         force = true;
@@ -128,7 +143,9 @@ _: {
       ];
 
       systemd.user.services.fcitx5-daemon.Service = {
-        ExecStart = lib.mkForce "${config.i18n.inputMethod.package}/bin/fcitx5 --replace";
+        Type = lib.mkIf plasma "dbus";
+        BusName = lib.mkIf plasma busName;
+        ExecStart = lib.mkIf (!plasma) (lib.mkForce "${fcitx5} --replace");
         Restart = "always";
         RestartSec = "2s";
       };
