@@ -11,20 +11,31 @@
     server
 
     # services
+    yubihsm
+    openbao
     podman
-    (sing-box.withProfile {
-      sopsFile = ../secrets/sing-box/home.json;
-    })
+    (tailscale.withAuthKey ../secrets/tailscale/sne-moe.yaml)
   ];
   diskoConfig = inputs.self.diskoConfigurations.xfs-with-quota;
   nixos =
     {
+      config,
       identity,
       pkgs,
       lib,
       ...
     }:
     {
+      sops.secrets."openbao/seal-pin" = {
+        sopsFile = ../secrets/aster.yaml;
+        key = "seal-pin";
+        restartUnits = [ "openbao.service" ];
+      };
+
+      systemd.services.openbao = {
+        serviceConfig.LoadCredential = [ "seal-pin:${config.sops.secrets."openbao/seal-pin".path}" ];
+      };
+
       nix.settings.substituters = [ "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store" ];
 
       users.users.root.openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
@@ -33,11 +44,9 @@
         allowPing = true;
         allowedTCPPorts = [
           22
-          9990
         ];
-        allowedUDPPorts = [ 41641 ];
-        trustedInterfaces = [ "tun0" ];
-        extraReversePathFilterRules = ''iifname "tun0" accept'';
+        trustedInterfaces = [ "tailscale0" ];
+        extraReversePathFilterRules = ''iifname "tailscale0" accept'';
       };
 
       environment.etc."containers/registries.conf".source = lib.mkForce (
