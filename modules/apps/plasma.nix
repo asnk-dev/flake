@@ -18,7 +18,11 @@ in
     { config, pkgs, ... }:
     {
       environment.sessionVariables = waylandSessionVariables;
-      environment.systemPackages = [ pkgs.kdePackages.kgpg ];
+      environment.systemPackages = with pkgs.kdePackages; [
+        kleopatra
+        isoimagewriter
+        partitionmanager
+      ];
 
       services = {
         desktopManager.plasma6 = {
