@@ -14,8 +14,8 @@
         {
           llm-agents = agents // {
             codex = agents.codex.override {
-              version = "0.177.0";
-              hash = "sha256-BcqN0mrdm6uI1cOA4E0oHh6pIIMkBprWISr+r2UbDCA=";
+              version = "0.177.3";
+              hash = "sha256-+F6+o65JDjYEDPFZ0GNbDdnQuarpK1mVULhpjVS+3P0=";
               cargoVendor.cargoHash = "sha256-4XOkig02TrRv/AKcyG9YHr28cKuBEi1SM35sNDNWlzA=";
             };
           };
