@@ -2,11 +2,6 @@
 let
   credentials = [
     {
-      name = "sugar";
-      role = "login";
-      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFn+9chajy5m/jz1WjdBuiKQ9rDX9C+FeC5SKwu2mBpb";
-    }
-    {
       name = "id_bio_login";
       role = "login";
       agent = true;
