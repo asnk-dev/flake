@@ -97,10 +97,17 @@ anywhere hostname target port="22" kexec_port="22" kexec_tarball="":
     age_key="$HOME/.config/sops/age/keys.txt"
     [[ -f "$age_key" ]] || { echo "Missing SOPS age key: $age_key" >&2; exit 1; }
 
-    luks_remote_path=$(nix eval --json "path:.#nixosConfigurations.$machine.config" --apply 'c: {
+    machine_config=$(nix eval --json "path:.#nixosConfigurations.$machine.config" --apply 'c: {
       drv = c.system.build.toplevel.drvPath;
       luks = c.disko.devices.disk.system.content.partitions.root.content.passwordFile or null;
-    }' | jq -r '.luks // empty')
+      rootKeys = c.users.users.root.openssh.authorizedKeys.keys;
+    }')
+    luks_remote_path=$(printf '%s' "$machine_config" | jq -r '.luks // empty')
+    root_login_keys=$(nix eval --json path:.#lib.sugarLoginKeys | jq -r --argjson config "$machine_config" '
+      select(type == "array" and ($config.rootKeys | type == "array"))
+      | select(all(.[]; type == "string" and (test("^\\s*$|[\\x00\\r\\n]") | not) and IN($config.rootKeys[])))
+      | .[]
+    ')
 
     ssh_password="${SSHPASS:-}"
     if [[ -z "$ssh_password" ]]; then
@@ -149,8 +156,13 @@ anywhere hostname target port="22" kexec_port="22" kexec_tarball="":
     fi
 
     install -D -m 600 "$age_key" "$work_dir/extra/var/lib/sops-nix/key.txt"
-    install -d -m 700 "$work_dir/extra/root/.ssh"
-    ssh-add -L > "$work_dir/extra/root/.ssh/authorized_keys" || { echo "The default SSH agent did not expose a public key." >&2; exit 1; }
-    chmod 600 "$work_dir/extra/root/.ssh/authorized_keys"
+    if [[ -n "$root_login_keys" ]]; then
+      printf '%s\n' "$root_login_keys" | while IFS= read -r key; do
+        printf '%s\n' "$key" | ssh-keygen -lf - >/dev/null
+      done
+      install -d -m 700 "$work_dir/extra/root/.ssh"
+      printf '%s\n' "$root_login_keys" > "$work_dir/extra/root/.ssh/authorized_keys"
+      chmod 600 "$work_dir/extra/root/.ssh/authorized_keys"
+    fi
 
     nixos-anywhere "${anywhere_args[@]}"
