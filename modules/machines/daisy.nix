@@ -15,8 +15,8 @@
     pasystray
     bluetooth
     blueman
-    fingerprint
     networkmanager
+    pam-u2f
     power
     plymouth
     polkit
@@ -63,11 +63,6 @@
       systemd.services.ModemManager.serviceConfig.KillMode = "mixed";
       users.users.${user.username}.openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
       networking.firewall.enable = false;
-
-      services.displayManager.autoLogin = {
-        enable = true;
-        user = user.username;
-      };
 
       services.pipewire.wireplumber.extraConfig."51-daisy-dmic-format" = {
         "monitor.alsa.rules" = [

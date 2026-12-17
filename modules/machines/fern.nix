@@ -19,6 +19,7 @@
     audio
     bluetooth
     networkmanager.nixos
+    pam-u2f
     power
     plymouth
     polkit.nixos

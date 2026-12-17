@@ -158,7 +158,6 @@ _: {
             fade-in = 0.25;
             font = nixosConfig.stylix.fonts.sansSerif.name;
             font-size = 80;
-            ignore-empty-password = !nixosConfig.services.fprintd.enable;
 
             clock = true;
             timestr = "%H:%M";
