@@ -21,11 +21,6 @@ let
         type = lib.types.str;
         description = "Declarative password hash enforced for the system user.";
       };
-
-      git.signingKey = lib.mkOption {
-        type = lib.types.str;
-        description = "Named identity.gpgKeys entry used for Git commit signing.";
-      };
     };
   };
 in

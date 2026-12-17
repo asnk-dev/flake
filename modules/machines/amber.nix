@@ -50,7 +50,7 @@
       bindMountUnits = map (path: "${utils.escapeSystemdPath path}.mount") (lib.attrNames bindMounts);
     in
     {
-      users.users.root.openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
+      users.users.root.openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
 
       zramSwap.enable = true;
 

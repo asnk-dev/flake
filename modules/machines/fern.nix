@@ -65,9 +65,7 @@
         });
       '';
 
-      users.users.${user.username}.openssh.authorizedKeys.keys = [
-        identity.sshKeys.sugar
-      ];
+      users.users.${user.username}.openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
       networking.firewall.enable = false;
     };
   home = {

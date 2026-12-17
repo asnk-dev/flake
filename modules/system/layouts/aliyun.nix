@@ -13,7 +13,7 @@
         inputs.self.modules.nixos.aliyun-agent
       ];
 
-      users.users.root.openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
+      users.users.root.openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
 
       boot.initrd.availableKernelModules = [ "nvme" ];
 

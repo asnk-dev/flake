@@ -4,6 +4,7 @@
     _1password
     avahi
     fcitx5
+    fido-ssh
     fish
     fonts
     git

@@ -10,7 +10,6 @@
     fullName = "Asai Neko";
     email = "sugar@sne.moe";
     hashedPassword = "$y$j9T$6J6oW6wOgOw2.O.Il6qXA/$R2FgAePc0DR4dkeUcBIU0P/tPB/dSlD883Zr6LydxB.";
-    git.signingKey = "main";
   };
 
   nixos =

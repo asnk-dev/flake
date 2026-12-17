@@ -22,33 +22,23 @@ _: {
   home =
     {
       identity,
-      lib,
       nixosConfig,
-      pkgs,
       user,
       ...
     }:
-    let
-      signingKey = identity.gpgKeys.${user.git.signingKey} or null;
-    in
     {
-      assertions = [
-        {
-          assertion = signingKey != null;
-          message = "user `${user.username}` selects unknown GPG identity `${user.git.signingKey}`";
-        }
-      ];
-
       programs.git = {
         enable = true;
         lfs.enable = true;
         includes = [
           { path = nixosConfig.sops.templates."git-smtp.ini".path; }
         ];
-        signing = lib.mkIf (signingKey != null) {
-          key = signingKey.fingerprint;
+        signing = {
+          format = "ssh";
           signByDefault = true;
-          signer = lib.getExe pkgs.gnupg;
+          allowedSigners = ''
+            ${user.email} namespaces="git" ${identity.sshKeys.sugar.primary.publicKey}
+          '';
         };
         settings = {
           core = {

@@ -61,7 +61,7 @@
     }:
     {
       systemd.services.ModemManager.serviceConfig.KillMode = "mixed";
-      users.users.${user.username}.openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
+      users.users.${user.username}.openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
       networking.firewall.enable = false;
 
       services.displayManager.autoLogin = {

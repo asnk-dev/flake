@@ -50,7 +50,7 @@
     }:
     {
       users.users.${user.username} = {
-        openssh.authorizedKeys.keys = [ identity.sshKeys.sugar ];
+        openssh.authorizedKeys.keys = identity.sshKeys.sugar.loginKeys;
         linger = true;
       };
       networking.firewall.enable = false;
@@ -89,12 +89,15 @@
         defaultCacheTtl = lib.mkForce 86400;
         maxCacheTtl = lib.mkForce 2592000;
       };
+      programs.git.signing.key = nixosConfig.sops.secrets.mikan-ssh-key.path;
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
         settings."*" = {
           IdentityFile = nixosConfig.sops.secrets.mikan-ssh-key.path;
           IdentitiesOnly = true;
+          IdentityAgent = "none";
+          AddKeysToAgent = "no";
         };
       };
     };

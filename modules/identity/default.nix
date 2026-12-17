@@ -1,10 +1,10 @@
 { lib, ... }:
 {
   options.identity = {
-    sshKeys = lib.mkOption {
-      type = lib.types.attrsOf lib.types.str;
-      default = { };
-      description = "Globally named SSH public keys.";
+    sshKeys.sugar = lib.mkOption {
+      type = lib.types.attrs;
+      readOnly = true;
+      description = "Ordered SSH login and Git signing credentials for sugar.";
     };
 
     gpgKeys = lib.mkOption {
@@ -13,7 +13,7 @@
           options = {
             fingerprint = lib.mkOption {
               type = lib.types.str;
-              description = "GPG fingerprint or long key ID used for signing.";
+              description = "GPG fingerprint or long key ID.";
             };
           };
         }
