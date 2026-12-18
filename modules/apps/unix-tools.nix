@@ -72,6 +72,11 @@
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;
+        settings."github.com" = {
+          ControlMaster = "auto";
+          ControlPersist = "15m";
+          ControlPath = "~/.ssh/cm-%n-%C";
+        };
       };
 
       programs.fzf = {
