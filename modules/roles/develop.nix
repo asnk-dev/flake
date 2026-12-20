@@ -10,6 +10,7 @@
       "com.termius.Termius"
       "com.redis.RedisInsight"
       "org.apache.directory.studio"
+      "com.bambulab.BambuStudio"
     ])
   ];
   nixos = {
