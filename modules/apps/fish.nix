@@ -73,7 +73,6 @@ _: {
           "gg" = "lazygit";
           "dig" = "doggo";
           "cat" = "bat";
-          "zed" = "zeditor";
           "tree" = "ls -T";
         };
         plugins = map (x: { inherit (x) name src; }) (
