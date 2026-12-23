@@ -27,6 +27,7 @@
         b4
         lens
         winbox
+        opentofu
         terraform
         unstable.podman-desktop
         unstable.android-tools
@@ -39,10 +40,6 @@
             abiVersions = [ "x86_64" ];
           }).androidsdk
         )
-        unstable.jetbrains.idea
-        unstable.jetbrains.datagrip
-        unstable.jetbrains.gateway
-        unstable.jetbrains.rider
         (import inputs.nixpkgs-unstable {
           inherit (pkgs.stdenv.hostPlatform) system;
           config = pkgs.config // {
