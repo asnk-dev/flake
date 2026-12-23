@@ -14,6 +14,7 @@
     networkmanager
     astrbot
     valleyserver
+    vscode-server
     (sing-box.withProfile {
       sopsFile = ../secrets/sing-box/home.json;
     })

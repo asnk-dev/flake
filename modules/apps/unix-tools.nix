@@ -25,6 +25,7 @@
         nixd
         tldr
         dust
+        xsel
         gping
         doggo
         procs
@@ -32,6 +33,7 @@
         unzip
         p7zip
         devenv
+        nixfmt
         cachix
         killall
         openssl

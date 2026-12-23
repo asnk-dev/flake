@@ -50,5 +50,9 @@
       inputs.flake-parts.follows = "flake-parts";
     };
     stylix.url = "github:nix-community/stylix/release-26.11";
+    vscode-server = {
+      url = "github:nix-community/nixos-vscode-server";
+      inputs.flake-parts.follows = "flake-parts";
+    };
   };
 }

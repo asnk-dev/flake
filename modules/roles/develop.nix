@@ -2,6 +2,7 @@
 {
   imports = with inputs.self.aspects; [
     zed
+    vscode
     podman
     yubico
     opendesign
@@ -14,6 +15,7 @@
     ])
   ];
   nixos = {
+    programs.nix-ld.enable = true;
     nixpkgs.config = {
       android_sdk.accept_license = true;
       permittedInsecurePackages = [ "rider-2026.2.4" ];
