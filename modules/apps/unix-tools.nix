@@ -52,6 +52,8 @@
         unstable.python314
       ];
 
+      home.sessionVariables.NERD_FONTS = "1";
+
       programs.nh.enable = true;
 
       programs.bat.enable = true;
