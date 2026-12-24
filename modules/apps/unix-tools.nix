@@ -40,6 +40,7 @@
         ripgrep
         pciutils
         usbutils
+        just-lsp
         fastfetch
         wl-clipboard
         nix-output-monitor
