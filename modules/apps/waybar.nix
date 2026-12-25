@@ -133,7 +133,8 @@ _: {
             icon-size = 20;
             icon-theme = "Tela-dark";
             tooltip = false;
-            homogeneous = true;
+            homogeneous = false;
+            expand = false;
             truncate = true;
             justify = "left";
             on-click = "activate";
