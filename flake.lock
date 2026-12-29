@@ -721,25 +721,6 @@
         "type": "github"
       }
     },
-    "ops-agent": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793041672,
-        "narHash": "sha256-TcLbT/eSVDvaaTZf+rkv0rtPqJGjsd/i7m6C4bcO8yw=",
-        "ref": "refs/heads/master",
-        "rev": "2725a4195ef2925f631d5b9c4b458fa097bff925",
-        "revCount": 1824,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/GoogleCloudPlatform/ops-agent"
-      },
-      "original": {
-        "rev": "2725a4195ef2925f631d5b9c4b458fa097bff925",
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/GoogleCloudPlatform/ops-agent"
-      }
-    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -781,7 +762,6 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
         "opendesign": "opendesign",
-        "ops-agent": "ops-agent",
         "plasma-manager": "plasma-manager",
         "sfd-nix": "sfd-nix",
         "sops-nix": "sops-nix",
