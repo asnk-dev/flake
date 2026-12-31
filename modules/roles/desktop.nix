@@ -32,6 +32,12 @@
     ])
   ];
 
+  nixos = { pkgs, ... }: {
+    services.udev.packages = with pkgs; [
+      wooting-udev-rules
+    ];
+  };
+
   home =
     { pkgs, ... }:
     {
