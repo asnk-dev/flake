@@ -18,6 +18,7 @@
     ];
     hardware.uinput.enable = true;
     hardware.steam-hardware.enable = true;
+    hardware.opentabletdriver.enable = true;
     services.pipewire.wireplumber.extraConfig = {
       "51-dualsense" = {
         "monitor.alsa.rules" = [
