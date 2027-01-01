@@ -26,7 +26,6 @@ _: {
             "clock"
             "custom/hostname"
           ];
-          modules-center = [ "mpris" ];
           modules-right = [
             "network#speed"
             "cpu"
@@ -160,7 +159,6 @@ _: {
 
         #clock,
         #custom-hostname,
-        #mpris,
         #network,
         #cpu,
         #memory,
